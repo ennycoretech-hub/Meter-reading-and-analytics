@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e7490">
+  <title>MRB99 - Meter Reading & Billing</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- the whole app lives in this frame: menu on the left (desktop) or bottom (phone), page in the middle -->
+  <div class="shell">
+
+    <!-- DESKTOP MENU -->
+    <nav class="sidebar" aria-label="Main menu">
+      <a class="brand" href="#/dashboard">
+        <span class="brand-mark">M</span>
+        <span><strong>MRB99</strong><small>Meter Reading &amp; Billing</small></span>
+      </a>
+      <a class="nav-item" data-menu="dashboard" href="#/dashboard">General Dashboard</a>
+      <a class="nav-item" data-menu="sessions" href="#/sessions">Reading Sessions</a>
+      <a class="nav-item" data-menu="new" href="#/new">New Reading</a>
+      <a class="nav-item" data-menu="customers" href="#/customers">Customer Analytics</a>
+      <a class="nav-item" data-menu="compare" href="#/compare">Reading Comparison</a>
+      <a class="nav-item" data-menu="reports" href="#/reports">Reports</a>
+      <a class="nav-item" data-menu="data" href="#/data">Data Management</a>
+      <a class="nav-item" data-menu="settings" href="#/settings">Settings</a>
+    </nav>
+
+    <!-- THE PAGE (filled by JavaScript) -->
+    <div class="content">
+      <main id="page" class="main"></main>
+    </div>
+
+    <!-- PHONE MENU -->
+    <nav class="bottombar" aria-label="Main menu">
+      <a class="nav-item" data-menu="dashboard" href="#/dashboard">Home</a>
+      <a class="nav-item" data-menu="sessions" href="#/sessions">Readings</a>
+      <a class="nav-item accent" data-menu="new" href="#/new">+ New</a>
+      <a class="nav-item" data-menu="customers" href="#/customers">Customers</a>
+      <button class="nav-item" onclick="openMoreMenu2()">More</button>
+    </nav>
+  </div>
+
+  <noscript><p style="padding:24px">MRB99 needs JavaScript to run.</p></noscript>
+
+  <!-- the code, in the order it is needed -->
+  <script src="js/helpers.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/chartspecs.js"></script>
+  <script src="js/png.js"></script>
+  <script src="js/reportpng.js"></script>
+  <script src="js/pages-common.js"></script>
+  <script src="js/page-sessions.js"></script>
+  <script src="js/page-workspace.js"></script>
+  <script src="js/page-dashboard.js"></script>
+  <script src="js/page-customers.js"></script>
+  <script src="js/page-reports.js"></script>
+  <script src="js/page-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

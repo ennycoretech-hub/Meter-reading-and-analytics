@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e7490">
+<title>MRB99 - Documentation and How to Use</title>
+<style>
+/* Same fonts as the app (keep docs.html in the same folder as index.html and the fonts folder) */
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("fonts/Inter-Regular.woff") format("woff")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url("fonts/Inter-SemiBold.woff") format("woff")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url("fonts/Inter-Bold.woff") format("woff")}
+
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#f7f6f3;--surface:#fff;--ink:#1f1e1d;--muted:#6b6a65;--line:#e6e4de;--line2:#d6d3cb;
+--brand:#0e7490;--brand-d:#155e75;--brand-bg:#ecf6f9;--green:#15803d;--red:#b91c1c;--amber:#b45309;--amber-bg:#fef3c7;--green-bg:#e8f5ec;--red-bg:#fdecec;
+--font:"Inter","Segoe UI",Roboto,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+h1,h2,h3{line-height:1.25;letter-spacing:-.01em;margin:0}
+h1{font-size:1.9rem}
+h2{font-size:1.35rem;margin-bottom:.6rem}
+h3{font-size:1.02rem;margin:1.4rem 0 .4rem}
+p{margin:0 0 .8em}
+ul,ol{margin:0 0 .9em;padding-left:1.3em}
+li{margin:.25em 0}
+.muted{color:var(--muted)}
+
+/* layout */
+.shell{display:flex;min-height:100vh}
+.toc{width:270px;flex:none;background:var(--surface);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);padding:2px 8px 16px}
+.brand-mark{width:32px;height:32px;border-radius:8px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700}
+.brand small{display:block;color:var(--muted);font-size:.72rem}
+.toc a.item{display:block;padding:7px 10px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:.9rem}
+.toc a.item:hover{background:var(--bg)}
+.toc .group{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:14px 10px 4px}
+.open-app{display:block;margin:4px 8px 6px;text-align:center;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:9px;border-radius:7px;font-size:.9rem}
+.open-app:hover{background:var(--brand-d)}
+main{flex:1;min-width:0;max-width:880px;margin:0 auto;padding:28px 24px 80px}
+
+/* cards and parts */
+.hero{margin-bottom:20px}
+.hero p{font-size:1.05rem;color:var(--muted);max-width:60ch}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:20px 22px;margin-bottom:16px}
+.note,.tip,.warn{border-radius:8px;padding:10px 14px;margin:0 0 .9em;font-size:.92rem;border:1px solid}
+.tip{background:var(--brand-bg);border-color:#bfe0e8;color:#124b5c}
+.note{background:#f4f3ef;border-color:var(--line2)}
+.warn{background:var(--amber-bg);border-color:#f3d98b;color:#7a3a05}
+.note strong,.tip strong,.warn strong{font-weight:700}
+.steps{list-style:none;padding:0;counter-reset:step}
+.steps li{counter-increment:step;position:relative;padding:2px 0 2px 42px;margin:.75em 0;min-height:30px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:.85rem;display:grid;place-items:center}
+code,.k{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:#f1f0ec;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.btn{display:inline-block;padding:2px 10px;border-radius:6px;border:1px solid var(--line2);background:var(--surface);font-weight:600;font-size:.84rem;color:var(--brand-d);white-space:nowrap}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.badge{display:inline-block;padding:0 8px;border-radius:99px;font-size:.72rem;font-weight:700;background:var(--bg);color:var(--muted);border:1px solid var(--line2);white-space:nowrap}
+.badge.est,.badge.warn{background:var(--amber-bg);color:var(--amber);border-color:#f3d98b}
+.badge.bad{background:var(--red-bg);color:var(--red);border-color:#f3b8b8}
+.pos{color:var(--green);font-weight:600}.neg{color:var(--red);font-weight:600}.est{color:var(--amber);font-weight:600}
+.table-wrap{overflow-x:auto;margin:0 0 1em;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--surface)}
+th{background:var(--bg);color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:9px 12px;white-space:nowrap;border-bottom:1px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr.is-est td{background:#fffbeb}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:1em}
+.mini{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--surface)}
+.mini h3{margin:0 0 .3rem;font-size:.95rem}.mini p{margin:0;font-size:.9rem;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin:0 0 8px;padding:0 14px}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+.foot{color:var(--muted);font-size:.85rem;text-align:center;margin-top:30px}
+.top-link{display:inline-block;margin-top:6px;font-size:.85rem}
+.mobile-top{display:none}
+
+@media(max-width:899px){
+  .shell{display:block}
+  .toc{display:none}
+  main{padding:16px 14px 70px}
+  h1{font-size:1.55rem}
+  section.card{padding:16px}
+  .mobile-top{display:block;position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 14px}
+  .mobile-top .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .mobile-top strong{font-size:1rem}
+  .mobile-top a.open{background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:7px 12px;border-radius:7px;font-size:.85rem}
+  .mobile-top details{border:0;padding:0;margin:6px 0 0;background:none}
+  .mobile-top summary{padding:6px 0;color:var(--brand-d)}
+  .mobile-top details[open] summary{border:0;margin:0}
+  .mobile-top .links{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;max-height:55vh;overflow:auto}
+  .mobile-top .links a{padding:7px 4px;text-decoration:none;color:var(--ink);font-size:.88rem}
+}
+@media print{.toc,.mobile-top{display:none}section.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<!-- phone: short bar with contents -->
+<div class="mobile-top">
+  <div class="row"><strong>MRB99 Documentation</strong><a class="open" href="index.html">Open app</a></div>
+  <details>
+    <summary>Contents</summary>
+    <div class="links">
+      <a href="#start">Quick start</a><a href="#menu">The menu</a><a href="#sessions">Reading sessions</a><a href="#new">New reading</a>
+      <a href="#workspace">Entering readings</a><a href="#rate">Rate per unit</a><a href="#estimates">Estimates</a><a href="#checks">Checks and warnings</a>
+      <a href="#png">PNG bills</a><a href="#dash">Dashboards</a><a href="#customers">Customer analytics</a><a href="#compare">Comparison</a>
+      <a href="#reports">Reports</a><a href="#forecast">Projections</a><a href="#data">Data and backup</a><a href="#settings">Settings</a>
+      <a href="#rules">How numbers work</a><a href="#faq">Questions</a><a href="#files" style="display:none;">For developers</a>
+    </div>
+  </details>
+</div>
+
+<div class="shell">
+
+<!-- desktop: contents -->
+<nav class="toc" aria-label="Contents">
+  <a class="brand" href="index.html"><span class="brand-mark">M</span><span><strong>MRB99</strong><small>Documentation</small></span></a>
+  <a class="open-app" href="index.html">Open the app</a>
+  <div class="group">Getting started</div>
+  <a class="item" href="#about">What is MRB99</a>
+  <a class="item" href="#start">Quick start (5 minutes)</a>
+  <a class="item" href="#menu">The menu</a>
+  <div class="group">Recording readings</div>
+  <a class="item" href="#sessions">Reading sessions</a>
+  <a class="item" href="#new">New reading</a>
+  <a class="item" href="#workspace">Entering customers and readings</a>
+  <a class="item" href="#rate">Rate per unit</a>
+  <a class="item" href="#estimates">Estimates</a>
+  <a class="item" href="#checks">Checks and warnings</a>
+  <a class="item" href="#png">PNG bills and sharing</a>
+  <div class="group">Understanding your data</div>
+  <a class="item" href="#dash">Dashboards</a>
+  <a class="item" href="#customers">Customer analytics</a>
+  <a class="item" href="#compare">Reading comparison</a>
+  <a class="item" href="#reports">Reports</a>
+  <a class="item" href="#forecast">Projections</a>
+  <div class="group">Looking after your data</div>
+  <a class="item" href="#data">Data management</a>
+  <a class="item" href="#settings">Settings</a>
+  <div class="group">Reference</div>
+  <a class="item" href="#rules">How numbers work</a>
+  <a class="item" href="#faq">Questions and fixes</a>
+  <a class="item" href="#glossary">Glossary</a>
+  <a class="item" href="#files" style="display:none;">For developers</a>
+</nav>
+
+<main>
+
+<header class="hero" id="about">
+  <h1>MRB99 documentation</h1>
+  <p>MRB99 records meter readings, works out each customer's bill, and shows you clear statistics, charts and PNG pictures you can print or share. This page explains every screen and button.</p>
+</header>
+
+<section class="card">
+  <h2>What is MRB99?</h2>
+  <p>MRB99 is a Meter Reading and Billing tool that runs in your phone or computer browser. You keep one <strong>reading</strong> for each billing period (for example January, February, March). Inside each reading you list your customers, their previous and current meter readings, and MRB99 calculates the units used and the bill.</p>
+  <div class="cols">
+    <div class="mini"><h3>Private</h3><p>Everything is saved on your own device. There is no form of privacy invasion.</p></div>
+    <div class="mini"><h3>Works Directly in your browswr </h3><p>No installation needed just open it on your browser and you start meter reading professionally and no complexity is needed</p></p></div>
+    <div class="mini"><h3>Transparent</h3><p>Nothing is rounded or estimated for you. Estimates only happen when you choose them, and the original value is always kept.</p></div>
+    <div class="mini"><h3>Light</h3><p>Plain HTML, CSS and JavaScript. Built to run well on low-end Android phones.</p></div>
+  </div>
+</section>
+
+<!-- ============================ QUICK START ============================ -->
+<section class="card" id="start">
+  <h2>Quick start (5 minutes)</h2>
+  <ol class="steps">
+    <li><strong>Create a reading.</strong> Open <b>New Reading</b>, type a name such as "January 2026 reading", choose <b>A. Start completely over</b> and press <span class="btn primary">Create reading</span>.</li>
+    <li><strong>Add your customers.</strong> In <b>Add customer</b> type the name and the previous meter reading. The current reading can be left empty until you read the meter. Press <span class="btn primary">Add</span>.</li>
+    <li><strong>Enter current readings.</strong> Type each customer's current reading in the <b>Current</b> box of the table and press <span class="k">Enter</span>. The units used and the bill appear straight away.</li>
+    <li><strong>Download or share the bills.</strong> Press <span class="btn">Download PNG</span> for a table of all customers, or <span class="btn">Bill</span> on a row for one customer's bill.</li>
+    <li><strong>Next month, copy forward.</strong> Open <b>New Reading</b> and choose <b>B. Start from existing reading</b>. Every customer comes across with their old current reading as the new previous reading. You only type the new current readings.</li>
+  </ol>
+  <div class="tip"><strong>Tip:</strong> Go to <b>Data Management</b> now and then and press <span class="btn">Download backup</span>. Your data lives only on your device.</div>
+</section>
+
+<!-- ============================ MENU ============================ -->
+<section class="card" id="menu">
+  <h2>The menu</h2>
+  <p>On a computer the menu is on the left. On a phone it is at the bottom: <b>Home</b>, <b>Readings</b>, <b>+ New</b>, <b>Customers</b> and <b>More</b> (which opens Reading Comparison, Reports, Data Management and Settings).</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Menu item</th><th>What it is for</th></tr></thead>
+    <tbody>
+      <tr><td><b>General Dashboard</b></td><td>Statistics and charts across all your readings.</td></tr>
+      <tr><td><b>Reading Sessions</b></td><td>The list of all readings. Open, rename, duplicate, search, sort or delete them.</td></tr>
+      <tr><td><b>New Reading</b></td><td>Start a new, independent reading (empty, or copied forward from an old one).</td></tr>
+      <tr><td><b>Customer Analytics</b></td><td>One customer's history across readings, with a chart.</td></tr>
+      <tr><td><b>Reading Comparison</b></td><td>Pick two or more readings and compare them side by side.</td></tr>
+      <tr><td><b>Reports</b></td><td>Design and download PNG reports with a live preview.</td></tr>
+      <tr><td><b>Data Management</b></td><td>Backup, restore, undo and delete-all.</td></tr>
+      <tr><td><b>Settings</b></td><td>Business name, logo, report colour, warning limit and projections.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">A reading's own dashboard is not in the menu. Open it from the reading itself with the <span class="btn">Dashboard</span> button.</p>
+</section>
+
+<!-- ============================ SESSIONS ============================ -->
+<section class="card" id="sessions">
+  <h2>Reading sessions</h2>
+  <p>A <strong>reading session</strong> (or just "reading") is one billing period. Each reading has its own customers, readings, rate, estimates, dashboard and reports. Deleting or changing one reading never affects another.</p>
+  <h3>The list</h3>
+  <p>Each reading is a card showing its date, number of customers, rate, total consumption, total bills and how many customers have been read (for example <b>3/4</b>). Use the search box to find a reading by name.</p>
+  <h3>Buttons on every card</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><span class="btn primary">Open</span></td><td>Opens the reading so you can add customers and enter readings.</td></tr>
+      <tr><td><span class="btn">Dashboard</span></td><td>Opens the statistics and charts for this reading only.</td></tr>
+      <tr><td><span class="btn">Rename</span></td><td>Changes the reading's name. Two readings can never have exactly the same name, so a number is added if needed.</td></tr>
+      <tr><td><span class="btn">Duplicate</span></td><td>Makes a full copy (readings, rate and estimates included) named "... (copy)". Customer links are kept.</td></tr>
+      <tr><td><span class="btn" style="color:#b91c1c">Delete</span></td><td>Deletes the reading after you confirm. A safety copy is kept so you can undo it in Data Management.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="warn"><strong>About Duplicate:</strong> a duplicate holds the same customers and numbers, so the General Dashboard will count them twice. Use it for experiments, and delete the copy afterwards. To start next month, use <b>New Reading</b> instead.</div>
+</section>
+
+<!-- ============================ NEW READING ============================ -->
+<section class="card" id="new">
+  <h2>New reading</h2>
+  <p>Every new reading asks for a <b>name</b> (a suggestion like "November 2026 reading" is filled in) and a <b>date</b>. The date is the period the reading belongs to and decides its order in charts and trends.</p>
+  <p>Every new reading <strong>always starts at ₦250 per unit</strong>, even if the last reading used another rate.</p>
+  <div class="cols">
+    <div class="mini"><h3>A. Start completely over</h3><p>An empty reading. You type customer names and previous / current readings yourself. Best for your very first reading.</p></div>
+    <div class="mini"><h3>B. Start from existing reading</h3><p>Choose an older reading. Its customers are copied into the new reading and the readings are carried forward.</p></div>
+  </div>
+  <h3>How carry-forward works</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>Previous</th><th>Current</th></tr></thead>
+    <tbody>
+      <tr><td><b>January</b> - John</td><td class="num">1,000</td><td class="num">1,150</td></tr>
+      <tr><td><b>February</b> - John (new)</td><td class="num"><b>1,150</b></td><td class="num muted">blank - you enter it</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>The old reading is <strong>never changed</strong>. February is a separate copy.</li>
+    <li>A customer you add later who is not in the old reading starts with a previous reading of <b>0</b> and a blank current reading.</li>
+    <li>If a customer in the old reading had no current reading, their previous reading is kept as it was and a note is added.</li>
+    <li>Estimates are <strong>never</strong> copied forward.</li>
+    <li>The tick box <i>"Also carry each customer's balance forward as previous outstanding"</i> is <strong>off</strong> by default, so unpaid amounts are never assumed. Switch it on only if you want old balances added to the next bill.</li>
+  </ul>
+</section>
+
+<!-- ============================ WORKSPACE ============================ -->
+<section class="card" id="workspace">
+  <h2>Entering customers and readings</h2>
+  <p>Open a reading to reach its workspace. From top to bottom you will see: the heading buttons, the date and rate, the <b>Add customer</b> form, a search box, the customer table and the totals.</p>
+
+  <h3>Heading buttons</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><span class="btn">Dashboard</span></td><td>Statistics and charts for this reading.</td></tr>
+      <tr><td><span class="btn">Download PNG</span></td><td>Saves a picture of the whole customer table (see <a href="#png">PNG bills</a>).</td></tr>
+      <tr><td><span class="btn">Share</span></td><td>Sends the same picture to WhatsApp or other apps. If your device cannot share, it downloads instead.</td></tr>
+      <tr><td><span class="btn">More...</span></td><td>Rename reading, estimate all to whole units, remove all estimates, duplicate, clear all customers, delete the reading.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Add a customer</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Box</th><th>What to type</th></tr></thead>
+    <tbody>
+      <tr><td><b>Customer name</b></td><td>Required.</td></tr>
+      <tr><td><b>Previous reading</b></td><td>The last meter reading. Leave it empty to start at <b>0</b>.</td></tr>
+      <tr><td><b>Current reading</b></td><td>Optional. You can add it later in the table.</td></tr>
+      <tr><td><b>Previous outstanding (₦)</b></td><td>Money the customer still owes from before. It is added to their balance.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Press <span class="btn primary">Add</span> or the <span class="k">Enter</span> key. Negative readings and text that is not a number are refused with a message.</p>
+  <div class="note"><strong>Same name as an older customer?</strong> If you type a name that already exists in another reading, MRB99 asks whether to <b>link</b> them. <b>OK</b> links the customer (their history and analytics connect, and if you left Previous empty it starts at their last current reading). <b>Cancel</b> makes a brand-new customer. MRB99 never links people just because their names look similar.</div>
+
+  <h3>The customer table</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><b>Customer</b></td><td>Press the name to edit the customer.</td></tr>
+      <tr><td><b>Previous</b></td><td>Last meter reading (change it in the edit window).</td></tr>
+      <tr><td><b>Current</b></td><td>A box you type in. Press <span class="k">Enter</span> to save and jump to the next customer.</td></tr>
+      <tr><td><b>Consumption (units)</b></td><td>Current minus previous, exactly. If estimated, you also see the original under it.</td></tr>
+      <tr><td><b>Bill (₦)</b></td><td>Units × rate. If estimated, the calculated bill is shown under it.</td></tr>
+      <tr><td><b>Balance (₦)</b></td><td>Bill plus any previous outstanding amount (shown as "incl. owed").</td></tr>
+      <tr><td><b>Status</b></td><td>Small tags and warnings (see <a href="#checks">Checks</a>).</td></tr>
+    </tbody>
+  </table></div>
+  <p>At the end of each row: <span class="btn">Estimate</span> opens the estimate window, <span class="btn">Bill</span> shows that customer's bill picture, and <b>×</b> deletes the customer after you confirm.</p>
+  <p>The <b>totals</b> under the table show customers, billed units, total bills, total owed and total due. If estimates exist, the calculated (original) totals are shown in amber beneath.</p>
+
+  <h3>Editing a customer</h3>
+  <p>Press a customer's name. In the window you can change the name, a note, the previous reading, the current reading and the outstanding amount, and you can add an estimate. While you type, the window shows the calculated values live. <span class="btn primary">Save</span> stores your changes. If the current reading is below the previous reading, MRB99 asks you to confirm and then flags the record instead of changing it.</p>
+
+  <div class="tip"><strong>Fast data entry:</strong> After adding customers, click the first <b>Current</b> box, type a reading and press <span class="k">Enter</span>. Repeat down the list. The search box above the table hides customers that do not match, so you can jump straight to one name.</div>
+</section>
+
+<!-- ============================ RATE ============================ -->
+<section class="card" id="rate">
+  <h2>Rate per unit</h2>
+  <ul>
+    <li>Every new reading starts at <b>₦250 per unit</b>.</li>
+    <li>To change it, type a new rate in <b>Rate per unit (₦)</b> at the top of the reading and press <span class="btn">Apply</span>.</li>
+    <li>The change affects <strong>only this reading</strong>. Other readings and their old bills stay exactly as they were.</li>
+    <li>The next new reading starts at ₦250 again.</li>
+    <li>The rate is printed on every PNG and report, so the picture always shows what was charged.</li>
+  </ul>
+  <div class="note"><strong>Records from the older version:</strong> if your older data was billed at different rates, each such customer keeps their original rate (shown under their bill as "rate ₦... (original)"). When you apply a new rate, MRB99 asks whether to apply it to those customers too.</div>
+</section>
+
+<!-- ============================ ESTIMATES ============================ -->
+<section class="card" id="estimates">
+  <h2>Estimates</h2>
+  <p>MRB99 never rounds or estimates by itself. If consumption is 259.7 units, it shows <b>259.7</b>. If you prefer to bill 260, you choose that yourself and it is clearly labelled.</p>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>Customer</th><th>Calculated</th><th>Billed</th><th>Bill at ₦250</th></tr></thead>
+    <tbody>
+      <tr><td>John</td><td class="num">150</td><td class="num">150</td><td class="num">₦37,500</td></tr>
+      <tr class="is-est"><td>Ada <span class="badge est">Estimated</span></td><td class="num">259.7</td><td class="num"><b>260</b> <span class="est">Estimated</span></td><td class="num">₦65,000 <span class="est" style="font-size:.8rem">(calculated ₦64,925)</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Make an estimate for one customer</h3>
+  <ol class="steps">
+    <li>On the customer's row press <span class="btn">Estimate</span>.</li>
+    <li>The window shows the <b>calculated</b> units and bill (the originals).</li>
+    <li>Type the <b>Estimated consumption</b>, or press <span class="btn">Use nearest whole unit</span> to fill it in for you. You can also set an <b>Estimated bill amount</b> directly.</li>
+    <li>Press <span class="btn primary">Save</span>. The row turns amber and shows <span class="badge est">Estimated</span> with the original beside it.</li>
+  </ol>
+  <h3>Remove an estimate</h3>
+  <p>Open the same window and press <span class="btn">Remove estimate (restore original)</span>, then <b>Save</b>. The original calculated value comes back exactly.</p>
+  <h3>Estimate many at once</h3>
+  <p><span class="btn">More...</span> then <b>Estimate all to nearest whole unit</b> estimates every customer whose consumption has decimals, after you confirm. <b>Remove all estimates</b> undoes every estimate in the reading.</p>
+
+  <h3>The rules</h3>
+  <ul>
+    <li>The original calculated value is <strong>never overwritten</strong>. Your meter readings are never touched by an estimate.</li>
+    <li>When an estimate exists, the bill uses the estimated units (or your estimated amount). The calculated bill is always shown beside it.</li>
+    <li>Estimates appear in amber everywhere: tables, dashboards, charts (an amber outline or ring), comparisons, PNG bills and reports. Each export says how many records are estimated and shows the originals.</li>
+    <li>An estimate equal to the calculated value is not stored, because it is not an estimate.</li>
+  </ul>
+</section>
+
+<!-- ============================ CHECKS ============================ -->
+<section class="card" id="checks">
+  <h2>Checks and warnings</h2>
+  <p>MRB99 flags suspicious values for you to look at. It <strong>never silently changes</strong> anything.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Tag</th><th>When it appears</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge">Pending</span></td><td>The current reading has not been entered yet. The customer is left out of statistics until it is.</td></tr>
+      <tr><td><span class="badge bad">Check</span></td><td>A real problem: name or previous reading missing, a negative reading, or <b>current below previous</b> (maybe a typing mistake or a meter reset). These records are <strong>left out of totals and charts</strong> until fixed.</td></tr>
+      <tr><td><span class="badge warn">Review</span></td><td>Possible problem, still counted: a much higher or lower use than last time, the previous reading does not match last time's current reading, or two customers in the reading share a name.</td></tr>
+      <tr><td><span class="badge est">Estimated</span></td><td>You estimated this record.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The size of "much higher" is set in <a href="#settings">Settings</a> (default: more than 100% above the customer's last consumption). A reading with zero consumption is only noted, not warned.</p>
+</section>
+
+<!-- ============================ PNG ============================ -->
+<section class="card" id="png">
+  <h2>PNG bills and sharing</h2>
+  <p>PNG pictures are drawn directly by the app (they are not screenshots), at high resolution so they stay sharp when printed or zoomed in.</p>
+  <h3>All customers (the bill table)</h3>
+  <p>In a reading press <span class="btn">Download PNG</span> or <span class="btn">Share</span>. The picture contains the reading name and date, the <b>rate</b>, totals, and one row per customer with previous, current, calculated units, billed units, bill, owed, balance and a plain-sentence summary. Estimated rows are amber and marked <b>ESTIMATED</b>. A note at the bottom lists estimates and says averages are 2 decimal places.</p>
+  <p class="muted">A long reading is split into parts of 45 customers (files end in <code>-part1</code>, <code>-part2</code> ...) so phones can create them reliably.</p>
+  <h3>One customer's bill</h3>
+  <p>Press <span class="btn">Bill</span> on the customer's row. A preview opens. Press <span class="btn primary">Download PNG</span> to save it or <span class="btn">Share</span> to send it (for example on WhatsApp). The bill shows previous and current readings, consumption, rate, bill, any outstanding amount and the <b>total due</b>. If estimated, it shows both the original calculated figures and the estimate with an amber notice.</p>
+  <div class="tip"><strong>Customer bill needs a current reading.</strong> If the current reading is missing, or below the previous reading, MRB99 asks you to fix it first.</div>
+  <h3>Where do files go?</h3>
+  <p>Downloads go to your browser's normal Downloads folder. The file name starts with the reading name and ends with today's date.</p>
+</section>
+
+<!-- ============================ DASHBOARDS ============================ -->
+<section class="card" id="dash">
+  <h2>Dashboards</h2>
+  <h3>Reading dashboard (one reading)</h3>
+  <p>Open it with <span class="btn">Dashboard</span> on a reading. Every number relates <strong>only to that reading</strong>.</p>
+  <ul>
+    <li><b>Total customers</b> (and how many are read, pending or flagged), <b>total</b> and <b>average consumption</b>, <b>total</b> and <b>average bill</b>, <b>rate per unit</b>.</li>
+    <li><b>Highest</b> and <b>lowest</b> consumption with the customer's name.</li>
+    <li><b>Increased</b>, <b>decreased</b> and <b>unchanged</b>: each customer is compared with their most recent earlier reading. Customers with no earlier reading are counted separately.</li>
+    <li><b>Estimated records</b> with the calculated totals beside the estimated ones.</li>
+  </ul>
+  <p>Charts you can change with the small menus above each one: <b>Customer consumption</b> (units or bill, bar or line, and a <span class="btn">Customers...</span> picker to choose who is shown), <b>Consumption distribution</b> (bar or doughnut), <b>Movement vs earlier reading</b> and <b>Bill amounts</b>. Hover or tap a bar to see its exact value. Below the charts, <b>Flagged values</b> lists anything to check.</p>
+
+  <h3>General dashboard (all readings)</h3>
+  <p>Shows totals across every reading. Use <b>From / To</b> dates to look at a period.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Card</th><th>How to read it</th></tr></thead>
+    <tbody>
+      <tr><td><b>Reading sessions</b></td><td>How many readings are included.</td></tr>
+      <tr><td><b>Customer entries</b></td><td>A customer in 3 readings counts as 3 entries.</td></tr>
+      <tr><td><b>Unique customers</b></td><td>People counted once, by their linked customer record. Not double-counted.</td></tr>
+      <tr><td><b>Total recorded consumption / Total billed</b></td><td>Sums across all readings. These are <i>totals</i>.</td></tr>
+      <tr><td><b>Average consumption / Average bill</b></td><td>Per customer entry (shown to 2 decimals). These are <i>averages</i>.</td></tr>
+      <tr><td><b>Average rate</b></td><td>The mean of each reading's rate.</td></tr>
+      <tr><td><b>Highest / Lowest consumption</b></td><td>The single biggest and smallest customer entries, with name and reading.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Charts: <b>Reading sessions compared</b> (choose total consumption, average, total bills, average bill, customers or rate; bar or line) and <b>Consumption over time</b>. A <b>Recent reading sessions</b> table lists the latest readings with links to their dashboards.</p>
+  <div class="note">Dashboards show an empty message until real data exists. Nothing is made up.</div>
+</section>
+
+<!-- ============================ CUSTOMERS ============================ -->
+<section class="card" id="customers">
+  <h2>Customer analytics</h2>
+  <p>Pick a customer in the list (use the search box) to see their whole history across readings.</p>
+  <ul>
+    <li><b>Summary cards:</b> number of readings, average usage, total consumption, average bill, highest, lowest, increases and decreases.</li>
+    <li><b>Chart:</b> consumption or bill per reading, as bars or a line.</li>
+    <li><b>History table:</b> reading, date, previous, current, consumption, <b>change</b> from the last reading (green <span class="pos">▲</span> for an increase, red <span class="neg">▼</span> for a decrease), rate and bill. Estimates are marked in amber with the original beside them.</li>
+    <li><b>From / To</b> dates narrow the history.</li>
+    <li><span class="btn">Create customer report</span> jumps to Reports with this customer selected.</li>
+  </ul>
+  <div class="warn"><strong>Customers are matched by record, not by name.</strong> Two customers with similar or identical names are <b>not merged</b>. A customer's history connects automatically when you use <i>Start from existing reading</i>, or when you choose to <b>link</b> while adding a customer with the same name. If you see "same name as another record", they are separate customers.</div>
+</section>
+
+<!-- ============================ COMPARE ============================ -->
+<section class="card" id="compare">
+  <h2>Reading comparison</h2>
+  <ol class="steps">
+    <li>Open <b>Reading Comparison</b> and tick <b>two or more</b> readings (use From / To dates to narrow the list).</li>
+    <li>Read the <b>Reading totals</b> table: customers, total consumption, <b>change vs the previous reading in your selection</b>, average per customer, total bills, rate and estimated count.</li>
+    <li>Use the charts: <b>Customer comparison</b> (grouped bars or lines; units or bill; pick customers with <span class="btn">Customers...</span>) and <b>Readings compared</b>.</li>
+    <li>Read the <b>Customer-level consumption</b> table: one row per customer, one column per reading, and the change from first to last.</li>
+    <li>Press <span class="btn primary">Create comparison report</span> for a PNG.</li>
+  </ol>
+  <p>Increases are <span class="pos">green</span>, decreases <span class="neg">red</span>. Estimated values are amber with the calculated value beside them. By default the customer chart shows the first 12 customers so it stays readable.</p>
+</section>
+
+<!-- ============================ REPORTS ============================ -->
+<section class="card" id="reports">
+  <h2>Reports</h2>
+  <p>Create a designed PNG with a live preview. Choose a <b>report type</b>, change the options and watch the preview update. Then press <span class="btn primary">Download PNG</span> or <span class="btn">Share</span>.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Report type</th><th>Contains</th></tr></thead>
+    <tbody>
+      <tr><td><b>Individual reading report</b></td><td>Statistics, a customer chart and a table of customers for one reading.</td></tr>
+      <tr><td><b>Individual customer report</b></td><td>One customer's statistics, history chart and history table.</td></tr>
+      <tr><td><b>General dashboard report</b></td><td>Totals and averages across readings, comparison charts and a table of readings.</td></tr>
+      <tr><td><b>Comparison report</b></td><td>Selected readings compared: totals, changes, customer chart and customer table.</td></tr>
+      <tr><td><b>Consumption analysis report</b></td><td>Distribution, movement (up / down / unchanged) and the top 10 consumers of one reading.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>What you can customise</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Option</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><b>Report title</b></td><td>Leave empty for an automatic title.</td></tr>
+      <tr><td><b>Reading / Customer / Readings to compare</b></td><td>What the report is about.</td></tr>
+      <tr><td><b>Date range</b></td><td>For customer and general reports.</td></tr>
+      <tr><td><b>Customers</b></td><td>Choose which customers appear (reading and comparison reports).</td></tr>
+      <tr><td><b>Theme, primary colour, background</b></td><td>Light, Dark or Custom background, plus your own colour.</td></tr>
+      <tr><td><b>Chart type and metric</b></td><td>Bar, line or doughnut; consumption or bill amount.</td></tr>
+      <tr><td><b>Statistics to display</b></td><td>Tick the figures you want shown.</td></tr>
+      <tr><td><b>Show customer names</b></td><td>Switch off to show "Customer 1, Customer 2 ..." for privacy.</td></tr>
+      <tr><td><b>Show billing information / rate / logo</b></td><td>Hide or show the money columns, the rate and your logo (add the logo in Settings).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><strong>Always included:</strong> the reading period and the estimate disclosure cannot be switched off, so every report shows the correct period and tells the reader about estimates.</div>
+  <p class="muted">The preview is smaller; the downloaded file is about twice as sharp. Tables in reports show up to 40 rows (a note says how many are hidden). For every customer, use the bill table PNG from the reading.</p>
+  <p class="muted">Shortcut: the <b>Create report</b> buttons on dashboards and customer pages open Reports already filled in.</p>
+</section>
+
+<!-- ============================ FORECAST ============================ -->
+<section class="card" id="forecast">
+  <h2>Projections</h2>
+  <p>On the General Dashboard and in Customer Analytics, MRB99 can show a <b>projection</b>: a straight-line trend of your past readings pointing to a likely next value.</p>
+  <ul>
+    <li>It needs at least <strong>3 real readings</strong>. With fewer, it tells you so and shows nothing. No history is invented.</li>
+    <li>It is always labelled <span class="badge est">Estimate - not a reading</span>. It is never stored as a meter reading.</li>
+    <li>It ignores things it cannot know, such as seasons, new customers or rate changes.</li>
+    <li>Turn projections off in <a href="#settings">Settings</a> if you do not want them.</li>
+  </ul>
+</section>
+
+<!-- ============================ DATA ============================ -->
+<section class="card" id="data">
+  <h2>Data management</h2>
+  <p>Your data is saved in your browser on <strong>this device only</strong>. If you clear browser data, change phone, or uninstall the browser, it can be lost. A backup protects you.</p>
+  <h3>Back up</h3>
+  <p>Press <span class="btn primary">Download backup (.json)</span>. Save the file somewhere safe (email it to yourself or put it on Google Drive). It contains all readings, estimates, rates and settings.</p>
+  <h3>Restore or import</h3>
+  <ol class="steps">
+    <li>Under <b>Restore / import</b> choose your backup file.</li>
+    <li>MRB99 checks the file first. If it is damaged or not a MRB99 backup, it is <b>blocked</b> with the reasons and nothing changes.</li>
+    <li>If the file is good you see how many readings and customers it holds. Choose <b>Merge</b> (adds readings you do not have yet and keeps everything else) or <b>Replace all data</b> (swaps everything for the file).</li>
+  </ol>
+  <p>Old MRB99 record lists are recognised too and come in as one reading.</p>
+  <h3>Undo</h3>
+  <p>Before an import, a clear or a delete, MRB99 saves a safety copy. In <b>Undo last import or deletion</b>, press <span class="btn">Restore this safety copy</span> to go back. Only the most recent safety copy is kept.</p>
+  <h3>Records from the previous version</h3>
+  <p>When you first opened this version, your older records were moved into a reading called <b>Imported records</b>. The original data is left untouched, and an extra copy can be downloaded under <b>Records from the previous version</b>. Its date is the day you first opened the new version (change it in the reading if you wish).</p>
+  <h3>Delete all data</h3>
+  <p>Removes every reading and customer from this device. You must type <code>DELETE</code> to confirm. Download a backup first. A safety copy lets you undo it right afterwards.</p>
+  <div class="tip"><strong>Storage:</strong> the page shows how much storage is used. The browser allows about 5,000 KB, which is thousands of customer records.</div>
+</section>
+
+<!-- ============================ SETTINGS ============================ -->
+<section class="card" id="settings">
+  <h2>Settings</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><b>Business name</b></td><td>Printed at the top of PNG bills and reports.</td></tr>
+      <tr><td><b>Default report colour</b></td><td>The starting colour for new reports.</td></tr>
+      <tr><td><b>Logo</b></td><td>Upload an image. It is shrunk to stay small and appears on reports (switch it off per report). Use <b>Remove logo</b> to delete it.</td></tr>
+      <tr><td><b>Flag unusual changes above (%)</b></td><td>How big a jump from the customer's last reading must be before a <span class="badge warn">Review</span> warning appears. Default 100.</td></tr>
+      <tr><td><b>Show projections</b></td><td>Turns projections on or off.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">The ₦250 default rate is fixed for every new reading; you change the rate inside each reading.</p>
+</section>
+
+<!-- ============================ RULES ============================ -->
+<section class="card" id="rules">
+  <h2>How numbers and colours work</h2>
+  <ul>
+    <li><b>Exact figures.</b> MRB99 calculates with exact decimals, so 1,259.7 − 1,000 is exactly 259.7 (not 259.69999...). Nothing is rounded.</li>
+    <li><b>Averages</b> rarely end neatly, so they are shown to 2 decimal places and marked "(2 d.p.)".</li>
+    <li><b>Billing formula:</b> consumption = current − previous &nbsp;·&nbsp; bill = billed units × rate &nbsp;·&nbsp; balance = bill + previous outstanding.</li>
+    <li><b>Totals vs averages</b> are always labelled. Unique customers are never double-counted.</li>
+  </ul>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Colour</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pos">Green ▲</span></td><td>Positive change (an increase).</td></tr>
+      <tr><td><span class="neg">Red ▼</span></td><td>Negative change (a decrease), or a problem that needs checking.</td></tr>
+      <tr><td><span class="est">Amber</span></td><td>An estimated value, or a warning.</td></tr>
+      <tr><td><b>Cyan</b></td><td>The MRB99 brand colour, used for buttons and main chart bars.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="card" id="faq">
+  <h2>Questions and fixes</h2>
+
+  <details><summary>My customer is missing from the dashboard and charts.</summary>
+    <p>Only customers with a valid current reading are counted. Look for the <span class="badge">Pending</span> tag (no current reading yet) or <span class="badge bad">Check</span> (current below previous). Fix the reading and the customer is counted.</p></details>
+  <details><summary>The current reading is lower than the previous one. What now?</summary>
+    <p>First check for a typing mistake. If the meter was replaced or went back to zero, MRB99 cannot guess the true usage, so it flags the record and leaves it out of statistics. Correct the readings so the difference is right (for example set the previous reading to 0 for a new meter), or note it and bill manually.</p></details>
+  <details><summary>The previous reading is not the same as last month's current reading.</summary>
+    <p>You will see a <span class="badge warn">Review</span> note. It is allowed (for example after a correction) but worth checking in case of a typing mistake.</p></details>
+  <details><summary>I changed the rate but another reading did not change.</summary>
+    <p>That is by design. The rate belongs to each reading separately, so old bills never change by accident.</p></details>
+  <details><summary>The numbers show decimals like 259.7. Why not 260?</summary>
+    <p>MRB99 shows the true figure. If you want 260, use <b>Estimate</b> on that customer. The bill then shows both values.</p></details>
+  <details><summary>The Share button downloaded a file instead.</summary>
+    <p>Some browsers cannot share pictures straight to other apps. The file is saved to Downloads instead, so you can attach it manually.</p></details>
+  <details><summary>My data disappeared.</summary>
+    <p>Data is stored in the browser. It is lost if browser data is cleared, if you use a private/incognito window, or if you open the app from a different address (for example a new web link). Open the app from the same address, or restore a backup in Data Management. Make backups regularly.</p></details>
+  <details><summary>Can I use MRB99 on two phones?</summary>
+    <p>Each device has its own data. Download a backup on one phone and use <b>Restore / import</b> on the other. Do not enter readings on both at the same time, because they do not sync.</p></details>
+  <details><summary>The picture is not very sharp.</summary>
+    <p>Very large pictures are made slightly less sharp so a phone does not run out of memory. A notice tells you when this happens. Choose fewer customers (in Reports) or use the bill table, which splits long readings into parts.</p></details>
+
+</section>
+
+<!-- ============================ GLOSSARY ============================ -->
+<section class="card" id="glossary">
+  <h2>Glossary</h2>
+  <div class="table-wrap"><table>
+    <tbody>
+      <tr><td><b>Reading (session)</b></td><td>One billing period, with its own customers, rate and estimates.</td></tr>
+      <tr><td><b>Previous / Current reading</b></td><td>The meter value at the start and at the end of the period.</td></tr>
+      <tr><td><b>Consumption / Units</b></td><td>Current reading minus previous reading.</td></tr>
+      <tr><td><b>Calculated (original)</b></td><td>The exact figure worked out from the readings.</td></tr>
+      <tr><td><b>Estimated / Billed</b></td><td>A value you chose by hand, and the value actually used on the bill.</td></tr>
+      <tr><td><b>Outstanding / Owed</b></td><td>Money still unpaid from before.</td></tr>
+      <tr><td><b>Balance / Total due</b></td><td>Bill plus outstanding amount.</td></tr>
+      <tr><td><b>Linked customer</b></td><td>The same customer record used in several readings, so their history connects.</td></tr>
+      <tr><td><b>Projection</b></td><td>A trend-based guess for next time. It is not a reading.</td></tr>
+      <tr><td><b>Safety copy</b></td><td>An automatic copy of your data made before risky actions, so you can undo.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============================ DEVELOPERS ============================ -->
+<section class="card" id="files" style="display:none;">
+  <h2>For developers</h2>
+  <p>MRB99 is plain HTML, CSS and JavaScript. There is no build step and no Node.js. Open <code>index.html</code>, or upload the folder to any web host. The code uses ordinary <code>function</code> declarations and short comments so it is easy to read and debug.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>File</th><th>Job</th></tr></thead>
+    <tbody>
+      <tr><td><code>index.html</code></td><td>Page frame and menu.</td></tr>
+      <tr><td><code>css/style.css</code>, <code>fonts/</code></td><td>All styling and the Inter font.</td></tr>
+      <tr><td><code>js/helpers.js</code></td><td>Exact maths, number and date formatting, popups, downloads and sharing.</td></tr>
+      <tr><td><code>js/storage.js</code></td><td>Saving and loading, old-data migration, backup, restore and undo.</td></tr>
+      <tr><td><code>js/calc.js</code></td><td>Bills, totals, averages, checks and projections. Start here if a number looks wrong (<code>calculateRecord</code>).</td></tr>
+      <tr><td><code>js/charts.js</code>, <code>js/chartspecs.js</code></td><td>Bar, line and doughnut charts, and the data given to them.</td></tr>
+      <tr><td><code>js/png.js</code>, <code>js/reportpng.js</code></td><td>The PNG bill table, customer bill and reports.</td></tr>
+      <tr><td><code>js/pages-common.js</code>, <code>js/page-*.js</code></td><td>One file per screen.</td></tr>
+      <tr><td><code>js/main.js</code></td><td>Starts the app and shows the right page.</td></tr>
+      <tr><td><code>sw.js</code></td><td>Optional offline support.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Data is stored in <code>localStorage</code> under <code>mrb99_v2</code>. Records from the older app (key <code>data</code>) are copied into a reading, and the original key is never modified.</p>
+</section>
+
+<p class="foot">MRB99 documentation · <a href="index.html">Open the app</a> · <a href="#about" class="top-link">Back to top</a></p>
+
+</main>
+</div>
+</body>
+</html>
