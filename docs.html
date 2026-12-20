@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0e7490">
 <title>MRB99 - Documentation and How to Use</title>
 <style>
-/* Same fonts as the app (keep docs.html in the same folder as index.html and the fonts folder) */
-@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("fonts/Inter-Regular.woff") format("woff")}
-@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url("fonts/Inter-SemiBold.woff") format("woff")}
-@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url("fonts/Inter-Bold.woff") format("woff")}
+/* Same fonts as the app (keep docs.html in the same folder as index.html) */
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("Inter-Regular.woff") format("woff")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url("Inter-SemiBold.woff") format("woff")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url("Inter-Bold.woff") format("woff")}
 
 *,*::before,*::after{box-sizing:border-box}
 :root{--bg:#f7f6f3;--surface:#fff;--ink:#1f1e1d;--muted:#6b6a65;--line:#e6e4de;--line2:#d6d3cb;
@@ -107,7 +107,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
       <a href="#workspace">Entering readings</a><a href="#rate">Rate per unit</a><a href="#estimates">Estimates</a><a href="#checks">Checks and warnings</a>
       <a href="#png">PNG bills</a><a href="#dash">Dashboards</a><a href="#customers">Customer analytics</a><a href="#compare">Comparison</a>
       <a href="#reports">Reports</a><a href="#forecast">Projections</a><a href="#data">Data and backup</a><a href="#settings">Settings</a>
-      <a href="#rules">How numbers work</a><a href="#faq">Questions</a><a href="#files" style="display:none;">For developers</a>
+      <a href="#rules">How numbers work</a><a href="#faq">Questions</a><a href="#files">For developers</a>
     </div>
   </details>
 </div>
@@ -143,7 +143,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
   <a class="item" href="#rules">How numbers work</a>
   <a class="item" href="#faq">Questions and fixes</a>
   <a class="item" href="#glossary">Glossary</a>
-  <a class="item" href="#files" style="display:none;">For developers</a>
+  <a class="item" href="#files">For developers</a>
 </nav>
 
 <main>
@@ -157,8 +157,8 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
   <h2>What is MRB99?</h2>
   <p>MRB99 is a Meter Reading and Billing tool that runs in your phone or computer browser. You keep one <strong>reading</strong> for each billing period (for example January, February, March). Inside each reading you list your customers, their previous and current meter readings, and MRB99 calculates the units used and the bill.</p>
   <div class="cols">
-    <div class="mini"><h3>Private</h3><p>Everything is saved on your own device. There is no form of privacy invasion.</p></div>
-    <div class="mini"><h3>Works Directly in your browswr </h3><p>No installation needed just open it on your browser and you start meter reading professionally and no complexity is needed</p></p></div>
+    <div class="mini"><h3>Private</h3><p>Everything is saved on your own device. There is no account, no server and no advertising.</p></div>
+    <div class="mini"><h3>Works offline</h3><p>After the first visit it can open without internet when the site is hosted online.</p></div>
     <div class="mini"><h3>Transparent</h3><p>Nothing is rounded or estimated for you. Estimates only happen when you choose them, and the original value is always kept.</p></div>
     <div class="mini"><h3>Light</h3><p>Plain HTML, CSS and JavaScript. Built to run well on low-end Android phones.</p></div>
   </div>
@@ -167,6 +167,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <!-- ============================ QUICK START ============================ -->
 <section class="card" id="start">
   <h2>Quick start (5 minutes)</h2>
+  <div class="tip"><strong>New here? Let the tour guide you.</strong> The first time you open MRB99 (when you have no readings yet) a guided tour starts. It lights up each button in turn and waits for you to press it: tap <b>New Reading</b>, create the reading, add a customer, type the current reading and download the whole reading as one PNG picture. It takes about a minute and you finish with your first real bill. Press <b>Skip tour</b> at any time. To run it again, press <span class="btn">? Take the tour</span> in the menu (on a phone: <b>More</b>, then <b>Take the tour</b>) or use <b>Settings</b>.</div>
   <ol class="steps">
     <li><strong>Create a reading.</strong> Open <b>New Reading</b>, type a name such as "January 2026 reading", choose <b>A. Start completely over</b> and press <span class="btn primary">Create reading</span>.</li>
     <li><strong>Add your customers.</strong> In <b>Add customer</b> type the name and the previous meter reading. The current reading can be left empty until you read the meter. Press <span class="btn primary">Add</span>.</li>
@@ -202,7 +203,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
   <h2>Reading sessions</h2>
   <p>A <strong>reading session</strong> (or just "reading") is one billing period. Each reading has its own customers, readings, rate, estimates, dashboard and reports. Deleting or changing one reading never affects another.</p>
   <h3>The list</h3>
-  <p>Each reading is a card showing its date, number of customers, rate, total consumption, total bills and how many customers have been read (for example <b>3/4</b>). Use the search box to find a reading by name.</p>
+  <p>Each reading is a card showing its date, number of customers, rate, total consumption, total bills and how many customers have been read (for example <b>3/4</b>). Use the search box to find a reading by name and the sort menu to order by newest, oldest, name, most customers or highest consumption.</p>
   <h3>Buttons on every card</h3>
   <div class="table-wrap"><table>
     <thead><tr><th>Button</th><th>What it does</th></tr></thead>
@@ -555,7 +556,10 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
     <p>Each device has its own data. Download a backup on one phone and use <b>Restore / import</b> on the other. Do not enter readings on both at the same time, because they do not sync.</p></details>
   <details><summary>The picture is not very sharp.</summary>
     <p>Very large pictures are made slightly less sharp so a phone does not run out of memory. A notice tells you when this happens. Choose fewer customers (in Reports) or use the bill table, which splits long readings into parts.</p></details>
-
+  <details><summary>Does MRB99 need internet?</summary>
+    <p>No. Everything runs on your device. When it is hosted online, it also saves itself so it opens without a connection after the first visit.</p></details>
+  <details><summary>Are there ads or tracking?</summary>
+    <p>No. MRB99 contains no advertising and sends your data nowhere.</p></details>
 </section>
 
 <!-- ============================ GLOSSARY ============================ -->
@@ -578,21 +582,22 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </section>
 
 <!-- ============================ DEVELOPERS ============================ -->
-<section class="card" id="files" style="display:none;">
+<section class="card" id="files">
   <h2>For developers</h2>
-  <p>MRB99 is plain HTML, CSS and JavaScript. There is no build step and no Node.js. Open <code>index.html</code>, or upload the folder to any web host. The code uses ordinary <code>function</code> declarations and short comments so it is easy to read and debug.</p>
+  <p>MRB99 is plain HTML, CSS and JavaScript. There is no build step and no Node.js. Open <code>index.html</code>, or upload all the files to any web host. All files sit in one folder, with no subfolders, so you can upload them even from a phone. The code uses ordinary <code>function</code> declarations and short comments so it is easy to read and debug.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>File</th><th>Job</th></tr></thead>
     <tbody>
       <tr><td><code>index.html</code></td><td>Page frame and menu.</td></tr>
-      <tr><td><code>css/style.css</code>, <code>fonts/</code></td><td>All styling and the Inter font.</td></tr>
-      <tr><td><code>js/helpers.js</code></td><td>Exact maths, number and date formatting, popups, downloads and sharing.</td></tr>
-      <tr><td><code>js/storage.js</code></td><td>Saving and loading, old-data migration, backup, restore and undo.</td></tr>
-      <tr><td><code>js/calc.js</code></td><td>Bills, totals, averages, checks and projections. Start here if a number looks wrong (<code>calculateRecord</code>).</td></tr>
-      <tr><td><code>js/charts.js</code>, <code>js/chartspecs.js</code></td><td>Bar, line and doughnut charts, and the data given to them.</td></tr>
-      <tr><td><code>js/png.js</code>, <code>js/reportpng.js</code></td><td>The PNG bill table, customer bill and reports.</td></tr>
-      <tr><td><code>js/pages-common.js</code>, <code>js/page-*.js</code></td><td>One file per screen.</td></tr>
-      <tr><td><code>js/main.js</code></td><td>Starts the app and shows the right page.</td></tr>
+      <tr><td><code>style.css</code>, <code>Inter-*.woff</code></td><td>All styling and the Inter font.</td></tr>
+      <tr><td><code>helpers.js</code></td><td>Exact maths, number and date formatting, popups, downloads and sharing.</td></tr>
+      <tr><td><code>storage.js</code></td><td>Saving and loading, old-data migration, backup, restore and undo.</td></tr>
+      <tr><td><code>calc.js</code></td><td>Bills, totals, averages, checks and projections. Start here if a number looks wrong (<code>calculateRecord</code>).</td></tr>
+      <tr><td><code>charts.js</code>, <code>chartspecs.js</code></td><td>Bar, line and doughnut charts, and the data given to them.</td></tr>
+      <tr><td><code>png.js</code>, <code>reportpng.js</code></td><td>The PNG bill table, customer bill and reports.</td></tr>
+      <tr><td><code>pages-common.js</code>, <code>page-*.js</code></td><td>One file per screen.</td></tr>
+      <tr><td><code>tour.js</code></td><td>The guided first-bill tour.</td></tr>
+      <tr><td><code>main.js</code></td><td>Starts the app and shows the right page.</td></tr>
       <tr><td><code>sw.js</code></td><td>Optional offline support.</td></tr>
     </tbody>
   </table></div>

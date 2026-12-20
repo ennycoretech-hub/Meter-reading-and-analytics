@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e7490">
   <title>MRB99 - Meter Reading & Billing</title>
-  <script src="https://quge5.com/88/tag.min.js" data-zone="303468" async data-cfasync="false"></script>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -27,6 +26,7 @@
       <a class="nav-item" data-menu="reports" href="#/reports">Reports</a>
       <a class="nav-item" data-menu="data" href="#/data">Data Management</a>
       <a class="nav-item" data-menu="settings" href="#/settings">Settings</a>
+      <button class="nav-item tour-link" onclick="startTour()">? Take the tour</button>
     </nav>
 
     <!-- THE PAGE (filled by JavaScript) -->
@@ -47,20 +47,21 @@
   <noscript><p style="padding:24px">MRB99 needs JavaScript to run.</p></noscript>
 
   <!-- the code, in the order it is needed -->
-  <script src="js/helpers.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/calc.js"></script>
-  <script src="js/charts.js"></script>
-  <script src="js/chartspecs.js"></script>
-  <script src="js/png.js"></script>
-  <script src="js/reportpng.js"></script>
-  <script src="js/pages-common.js"></script>
-  <script src="js/page-sessions.js"></script>
-  <script src="js/page-workspace.js"></script>
-  <script src="js/page-dashboard.js"></script>
-  <script src="js/page-customers.js"></script>
-  <script src="js/page-reports.js"></script>
-  <script src="js/page-data.js"></script>
-  <script src="js/main.js"></script>
+  <script src="helpers.js"></script>
+  <script src="storage.js"></script>
+  <script src="calc.js"></script>
+  <script src="charts.js"></script>
+  <script src="chartspecs.js"></script>
+  <script src="png.js"></script>
+  <script src="reportpng.js"></script>
+  <script src="pages-common.js"></script>
+  <script src="page-sessions.js"></script>
+  <script src="page-workspace.js"></script>
+  <script src="page-dashboard.js"></script>
+  <script src="page-customers.js"></script>
+  <script src="page-reports.js"></script>
+  <script src="page-data.js"></script>
+  <script src="tour.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
