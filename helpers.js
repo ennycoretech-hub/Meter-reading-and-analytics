@@ -342,3 +342,17 @@ function shareFiles(files, title, items) {
     toast('Sharing is not available here, so the image was downloaded.');
   }
 }
+
+// ---------- "please wait" screen while a picture is being made ----------
+function showBusy(text) {
+  hideBusy();
+  var box = document.createElement('div');
+  box.id = 'busy';
+  box.innerHTML = '<img src="logo.png" alt=""><div>' + esc(text) + '</div>';
+  document.body.appendChild(box);
+}
+
+function hideBusy() {
+  var box = $('busy');
+  if (box) { box.parentNode.removeChild(box); }
+}

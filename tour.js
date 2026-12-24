@@ -166,6 +166,7 @@ function showTourStep() {
   var html = '';
 
   if (tourIndex === -1) {
+    html += '<img class="tour-cover" src="cover.jpg" alt="MRB99 - Making meter reading easier">';
     html += '<div class="tour-count">Guided tour · about 1 minute</div>';
     html += '<h3>Let\'s make your first bill</h3>';
     html += '<p>We will create a reading, add a customer and download all your bills as one PNG picture. Just follow the highlighted button each time.</p>';

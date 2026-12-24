@@ -19,7 +19,7 @@ function makeDefaultReportOptions() {
   var recentIds = [];
   for (var i = Math.max(0, sorted.length - 3); i < sorted.length; i++) { recentIds.push(sorted[i].id); }
   return {
-    kind: 'reading', title: '', theme: 'light', primary: data.settings.reportColor || '#0e7490', bg: '#ffffff',
+    kind: 'reading', title: '', theme: 'light', primary: data.settings.reportColor || BRAND_BLUE, bg: '#ffffff',
     chartType: 'bar', metric: 'units', sessionId: last ? last.id : '', sessionIds: recentIds,
     cid: customers.length > 0 ? customers[0].cid : '', cids: null, from: '', to: '', stats: null,
     showNames: true, showBilling: true, showRate: true, showLogo: true
@@ -220,8 +220,14 @@ function refreshReportPreview() {
 }
 
 function exportReport(how) {
-  toast('Preparing the high-resolution image…');
+  showBusy('Preparing your picture…');
+  // wait a moment so the busy screen can appear before the heavy drawing starts
+  setTimeout(function () { exportReportNow(how); }, 80);
+}
+
+function exportReportNow(how) {
   makeReportPng(reportOptions, 2, function (result) {
+    hideBusy();
     if (result.error) { toast(result.error, 'error'); return; }
     if (result.scale < 1.6) { toast('Large report: the picture was made less sharp to fit your phone. Choose fewer customers for a sharper image.', 'warn'); }
     if (how === 'share') { sharePngs([result], reportOptions.title || 'MRB99 report'); }

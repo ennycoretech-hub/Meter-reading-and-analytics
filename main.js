@@ -4,7 +4,9 @@
 //   #/customers  #/customers/CID  #/compare  #/reports  #/data  #/settings
 // =====================================================================
 
-// which menu item to highlight for each page
+// ---------------------------------------------------------------------
+// WHICH PAGE?
+// ---------------------------------------------------------------------
 function parseRoute() {
   var text = location.hash.replace(/^#\/?/, '');
   var parts = text.split('/');
@@ -18,7 +20,6 @@ function parseRoute() {
   return route;
 }
 
-// builds the page HTML for the current address
 function buildPage(route) {
   if (route.name === 'dashboard') { return pageGeneralDashboard(); }
   if (route.name === 'sessions') { return pageSessions(); }
@@ -55,7 +56,7 @@ function renderPage() {
   var tasks = afterRenderTasks;
   afterRenderTasks = [];
   for (var i = 0; i < tasks.length; i++) { tasks[i](); }
-  document.title = 'MRB99 - Meter Reading & Billing';
+  document.title = 'MRB99 - Making meter reading easier';
 }
 
 function highlightMenu(menuName) {
@@ -80,37 +81,117 @@ function openMoreMenu2() {
   openModal('More', body, '');
 }
 
-// Only this app's own offline worker is allowed. Any other one found here is removed.
-function setupOfflineSupport() {
-  if (!('serviceWorker' in navigator)) { return; }
-  if (location.protocol !== 'http:' && location.protocol !== 'https:') { return; }
-  navigator.serviceWorker.getRegistrations().then(function (list) {
-    for (var i = 0; i < list.length; i++) {
-      var worker = list[i].active || list[i].waiting || list[i].installing;
-      if (worker && worker.scriptURL.indexOf('/sw.js') === -1) {
-        list[i].unregister();
-      }
-    }
-    return navigator.serviceWorker.register('sw.js');
-  }).catch(function () { /* offline support is optional */ });
+// ---------------------------------------------------------------------
+// THE LOADING SCREEN (see index.html). It stays until everything is ready.
+// ---------------------------------------------------------------------
+var loaderStartedAt = Date.now();
+
+function setLoaderText(text) {
+  if ($('loaderText')) { $('loaderText').textContent = text; }
 }
 
-// ---------- start ----------
+function setLoaderPercent(percent) {
+  if (!$('loaderFill')) { return; }
+  $('loaderBar').className = 'l-bar';          // stop the "waiting" animation, show real progress
+  $('loaderFill').style.width = Math.max(8, Math.min(100, percent)) + '%';
+}
+
+function hideLoader(afterHidden) {
+  var loader = $('loader');
+  if (!loader) { if (afterHidden) { afterHidden(); } return; }
+  setLoaderPercent(100);
+  // show it for at least 0.8 seconds so it never just flashes
+  var wait = Math.max(0, 800 - (Date.now() - loaderStartedAt));
+  setTimeout(function () {
+    loader.className = 'done';
+    setTimeout(function () {
+      if (loader.parentNode) { loader.parentNode.removeChild(loader); }
+      if (afterHidden) { afterHidden(); }          // for example: start the guided tour
+    }, 450);
+  }, wait);
+}
+
+// calls "done" one time only, even if two things try to call it
+function makeOnce(done) {
+  var used = false;
+  return function () {
+    if (used) { return; }
+    used = true;
+    done();
+  };
+}
+
+// wait for the Comfortaa font (but never more than 3 seconds)
+function waitForFonts(done) {
+  var finish = makeOnce(done);
+  setTimeout(finish, 3000);
+  if (!document.fonts || !document.fonts.load) { finish(); return; }
+  Promise.all([
+    document.fonts.load('400 14px Comfortaa'),
+    document.fonts.load('600 14px Comfortaa'),
+    document.fonts.load('700 14px Comfortaa')
+  ]).then(finish, finish);
+}
+
+// ---------------------------------------------------------------------
+// SAVE THE APP ON THE DEVICE (first visit only) and wait until it is saved
+// ---------------------------------------------------------------------
+function waitForOfflineCache(done) {
+  var finish = makeOnce(done);
+  var canCache = ('serviceWorker' in navigator) && (location.protocol === 'http:' || location.protocol === 'https:');
+  if (!canCache) { finish(); return; }
+  setTimeout(finish, 9000);                       // never wait more than 9 seconds
+
+  // messages from sw.js while it saves the files
+  navigator.serviceWorker.addEventListener('message', function (event) {
+    var message = event.data || {};
+    if (message.type === 'cache-progress') {
+      setLoaderText('Saving MRB99 on this device so it works offline…');
+      setLoaderPercent(Math.round(message.done / message.total * 100));
+    }
+    if (message.type === 'cache-done') { finish(); }
+  });
+
+  navigator.serviceWorker.getRegistrations().then(function (list) {
+    // only MRB99's own worker is allowed here; remove any other one
+    for (var i = 0; i < list.length; i++) {
+      var worker = list[i].active || list[i].waiting || list[i].installing;
+      if (worker && worker.scriptURL.indexOf('/sw.js') === -1) { list[i].unregister(); }
+    }
+    return navigator.serviceWorker.register('sw.js');
+  }).then(function (registration) {
+    var installing = registration.installing;
+    if (!installing) { finish(); return; }        // already saved on an earlier visit
+    installing.addEventListener('statechange', function () {
+      if (installing.state === 'activated') { finish(); }
+    });
+  }).catch(finish);
+}
+
+// ---------------------------------------------------------------------
+// START
+// ---------------------------------------------------------------------
 window.onload = function () {
   loadData();
-  renderPage();
-  if (data.meta.legacyCount && !sessionStorage.getItem('mrb99_notice')) {
-    sessionStorage.setItem('mrb99_notice', '1');
-    toast('Your ' + data.meta.legacyCount + ' earlier record(s) were kept in the reading "Imported records".');
+  applyAppearance();
+  loadBrandLogo();
+  renderPage();                                   // the page is built behind the loading screen
+
+  var waitingFor = 2;                             // 1. the font   2. saving the app
+  function oneThingReady() {
+    waitingFor--;
+    if (waitingFor > 0) { return; }
+    paintAllCharts();                             // redraw charts now that the font is ready
+    hideLoader(startTourIfFirstVisit);            // the tour starts only AFTER the loading screen is gone
+    if (data.meta.legacyCount && !sessionStorage.getItem('mrb99_notice')) {
+      sessionStorage.setItem('mrb99_notice', '1');
+      setTimeout(function () {
+        toast('Your ' + data.meta.legacyCount + ' earlier record(s) were kept in the reading "Imported records".');
+      }, 1000);
+    }
   }
-  // charts and PNGs use the Inter font, so redraw once it has loaded
-  if (document.fonts && document.fonts.load) {
-    document.fonts.load('400 14px Inter');
-    document.fonts.load('600 14px Inter');
-    document.fonts.load('700 14px Inter').then(paintAllCharts);
-  }
-  setupOfflineSupport();
-  startTourIfFirstVisit();
+  waitForFonts(oneThingReady);
+  waitForOfflineCache(oneThingReady);
 };
 
 window.onhashchange = function () {

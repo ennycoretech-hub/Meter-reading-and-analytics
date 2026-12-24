@@ -7,7 +7,7 @@
 // Every picture shows the period, the rate and any estimates.
 // =====================================================================
 
-var BRAND_TEXT = 'Powered by MRB99  ·  mrb99.vercel.app';
+var BRAND_TEXT = 'Powered by MRB99  ·  Making meter reading easier  ·  mrb99.vercel.app';
 var AVERAGE_NOTE = 'Averages are shown to 2 decimal places; every other figure is exact and unrounded.';
 
 // ---------- small drawing helpers ----------
@@ -111,40 +111,55 @@ function isDarkColor(hex) {
 // colours for a picture: light, dark or custom background
 function makeTheme(primary, mode, background) {
   var okColor = /^#[0-9a-f]{6}$/i;
-  if (!okColor.test(primary || '')) { primary = '#0e7490'; }
+  if (!okColor.test(primary || '')) { primary = BRAND_BLUE; }
   var bg = '#ffffff';
-  if (mode === 'dark') { bg = '#1c1b19'; }
+  if (mode === 'dark') { bg = '#0a1030'; }
   if (mode === 'custom' && okColor.test(background || '')) { bg = background; }
   var dark = isDarkColor(bg);
   var colors = CHART_COLORS.slice();
   colors[0] = primary;
   return {
     background: bg, dark: dark, primary: primary, colors: colors,
-    text: dark ? '#f2f1ee' : '#1f1e1d',
-    muted: dark ? '#a8a69f' : '#6b6a65',
-    line: dark ? '#3a3834' : '#e6e4de',
-    grid: dark ? '#3a3834' : '#e8e6e1',
+    text: dark ? '#f2f4fb' : '#0b1233',
+    muted: dark ? '#a3acc8' : '#5b6586',
+    line: dark ? '#2e3654' : '#e3e8f2',
+    grid: dark ? '#2e3654' : '#e6ebf5',
     tile: dark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.035)',
     rowAlt: dark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.025)',
     estimate: dark ? '#f59e0b' : '#b45309',
     estimateBg: dark ? 'rgba(245,158,11,0.14)' : '#fef3c7',
     good: dark ? '#4ade80' : '#15803d',
     bad: dark ? '#f87171' : '#b91c1c',
-    onPrimary: isDarkColor(primary) ? '#ffffff' : '#1f1e1d'
+    onPrimary: isDarkColor(primary) ? '#ffffff' : '#0b1233'
   };
 }
 
-// the small "Powered by" label at the bottom
+// the small "Powered by MRB99" label at the bottom, with the logo
 function drawBrandLabel(ctx, theme, centerX, y) {
   ctx.font = pngFont(400, 12);
-  var width = ctx.measureText(BRAND_TEXT).width + 36;
+  var logoSize = 22;
+  var textWidth = ctx.measureText(BRAND_TEXT).width;
+  var width = textWidth + 40 + (brandLogoImage ? logoSize + 8 : 0);
+  var left = centerX - width / 2;
   ctx.fillStyle = theme.tile;
-  roundedRect(ctx, centerX - width / 2, y, width, 28, 14);
+  roundedRect(ctx, left, y, width, 30, 15);
   ctx.fill();
   ctx.strokeStyle = theme.line;
   ctx.lineWidth = 1;
   ctx.stroke();
-  drawText(ctx, BRAND_TEXT, centerX, y + 18, pngFont(400, 12), theme.muted, 'center');
+  var textX = left + 20;
+  if (brandLogoImage) {
+    ctx.drawImage(brandLogoImage, left + 14, y + 4, logoSize, logoSize);
+    textX = left + 14 + logoSize + 8;
+  }
+  drawText(ctx, BRAND_TEXT, textX, y + 19, pngFont(400, 12), theme.muted, 'left');
+}
+
+// the MRB99 logo in a top corner of a picture
+function drawCornerLogo(ctx, x, y, size) {
+  if (brandLogoImage) {
+    ctx.drawImage(brandLogoImage, x, y, size, size);
+  }
 }
 
 // the lines of text at the bottom of every picture
@@ -205,7 +220,7 @@ function makeBillTablePngs(sess, scale) {
 }
 
 function drawBillTablePart(sess, st, rows, partIndex, partCount, wantedScale) {
-  var theme = makeTheme('#0e7490', 'light', '');
+  var theme = makeTheme(BRAND_BLUE, 'light', '');
   var pad = PAGE_PADDING;
   var tableWidth = billTableWidth();
   var summaryWidth = BILL_COLUMNS[9].width - 20;
@@ -244,6 +259,7 @@ function drawBillTablePart(sess, st, rows, partIndex, partCount, wantedScale) {
   ctx.fillStyle = theme.primary;
   ctx.fillRect(0, 0, W, 5);
 
+  drawCornerLogo(ctx, W - pad - 60, pad - 4, 60);
   var title = data.settings.businessName || 'Meter Reading & Billing Records';
   drawText(ctx, title, pad, pad + 22, pngFont(700, 22), theme.text);
   var line2 = sess.name + '  ·  Reading date ' + formatDate(sess.date);
@@ -377,7 +393,7 @@ function drawBillRow(ctx, theme, row, number, lines, y, height, pad, tableWidth,
 function makeCustomerBillPng(sess, rec, wantedScale) {
   var calc = calculateRecord(rec, sess);
   if (!calc.complete) { return null; }
-  var theme = makeTheme('#0e7490', 'light', '');
+  var theme = makeTheme(BRAND_BLUE, 'light', '');
   var pad = PAGE_PADDING;
   var W = 640;
 
@@ -428,6 +444,7 @@ function makeCustomerBillPng(sess, rec, wantedScale) {
   ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = theme.primary;
   ctx.fillRect(0, 0, W, 6);
+  drawCornerLogo(ctx, W - pad - 44, 18, 44);
   var business = data.settings.businessName || 'MRB99';
   drawText(ctx, business + '  ·  Meter Reading Bill', pad, 44, pngFont(600, 13), theme.muted);
   ctx.font = pngFont(700, 28);

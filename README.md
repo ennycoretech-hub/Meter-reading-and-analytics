@@ -5,8 +5,10 @@ ALL files are in one folder (no subfolders). Open `index.html` in a browser,
 or upload every file to any web host.
 
 ## Files
-- `index.html`  page frame and menu            - `style.css`  all styling
-- `Inter-*.woff`  the Inter font (offline)      - `Inter-LICENSE.txt`  font licence
+- `index.html`  page frame, menu and the LOADING SCREEN   - `style.css`  all styling
+- `logo.png`, `cover.jpg`  brand pictures   - `brand.js`  logo copy for PNG pictures + brand colour
+- `appearance.js`  font / text size / text colour settings
+- `Inter-*.woff`  fallback font (the brand font Comfortaa loads from Google Fonts and is saved offline)      - `Inter-LICENSE.txt`  font licence
 - `helpers.js`  exact maths, formatting, popups, downloads
 - `storage.js`  saving/loading, old-data migration, backup/restore/undo
 - `calc.js`  bills, totals, averages, checks, forecast
@@ -15,7 +17,7 @@ or upload every file to any web host.
 - `pages-common.js`, `page-*.js`  one file per screen
 - `tour.js`  guided first-bill tour
 - `main.js`  starts the app and shows the right page
-- `sw.js`  optional offline support   - `docs.html`  documentation
+- `sw.js`  saves the whole app (and the Comfortaa font) on the first visit; works offline after that   - `docs.html`  documentation
 
 ## Where to look when something is wrong
 - A number is wrong      -> `calc.js` (`calculateRecord`)

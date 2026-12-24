@@ -13,11 +13,11 @@
 // The same code draws charts on the screen AND inside the PNG reports.
 // =====================================================================
 
-var CHART_FONT = 'Inter, "Segoe UI", Roboto, Arial, sans-serif';
-var CHART_COLORS = ['#0e7490', '#64748b', '#0891b2', '#94a3b8', '#155e75', '#475569', '#67e8f9', '#cbd5e1'];
+var CHART_FONT = 'Comfortaa, Inter, "Segoe UI", Roboto, Arial, sans-serif';   // PNG pictures always use the brand font
+var CHART_COLORS = ['#0060f0', '#001860', '#00a8f0', '#64748b', '#4d8df5', '#94a3b8', '#7cc8f7', '#cbd5e1'];
 
 var LIGHT_THEME = {
-  text: '#1f1e1d', muted: '#6b6a65', grid: '#e8e6e1', estimate: '#b45309',
+  text: '#0b1233', muted: '#5b6586', grid: '#e6ebf5', estimate: '#b45309',
   background: '#ffffff', colors: CHART_COLORS
 };
 

@@ -622,10 +622,12 @@ function drawReport(ctx, content, theme, logoImage) {
     ctx.drawImage(logoImage, REPORT_PAD, 34, logoWidth, logoHeight);
     textX = REPORT_PAD + logoWidth + 18;
   }
+  drawCornerLogo(ctx, REPORT_WIDTH - REPORT_PAD - 56, 26, 56);
+  var headWidth = REPORT_WIDTH - textX - REPORT_PAD - 72;
   ctx.font = pngFont(700, 28);
-  drawText(ctx, fitText(ctx, content.title, REPORT_WIDTH - textX - REPORT_PAD), textX, 62, pngFont(700, 28), theme.text);
+  drawText(ctx, fitText(ctx, content.title, headWidth), textX, 62, pngFont(700, 28), theme.text);
   ctx.font = pngFont(400, 14);
-  var subtitleLines = wrapText(ctx, content.subtitle, REPORT_WIDTH - textX - REPORT_PAD);
+  var subtitleLines = wrapText(ctx, content.subtitle, headWidth);
   for (var s = 0; s < subtitleLines.length && s < 2; s++) {
     drawText(ctx, subtitleLines[s], textX, 88 + s * 20, pngFont(400, 14), theme.muted);
   }

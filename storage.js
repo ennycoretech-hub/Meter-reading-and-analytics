@@ -24,7 +24,7 @@ function newEmptyData() {
     app: 'MRB99',
     version: 2,
     savedAt: null,
-    settings: { businessName: '', logo: null, spikePct: 100, forecast: true, reportColor: '#0e7490' },
+    settings: { businessName: '', logo: null, spikePct: 100, forecast: true, reportColor: BRAND_BLUE, fontName: 'comfortaa', fontSize: 16, textColor: '' },
     sessions: [],
     meta: { legacyMigrated: false }
   };
@@ -71,7 +71,11 @@ function fixData(raw) {
     result.settings.logo = raw.settings.logo || null;
     result.settings.spikePct = isNumber(raw.settings.spikePct) ? raw.settings.spikePct : 100;
     result.settings.forecast = raw.settings.forecast !== false;
-    result.settings.reportColor = raw.settings.reportColor || '#0e7490';
+    result.settings.reportColor = raw.settings.reportColor || BRAND_BLUE;
+    if (result.settings.reportColor === '#0e7490') { result.settings.reportColor = BRAND_BLUE; }   // the old teal default
+    result.settings.fontName = raw.settings.fontName || 'comfortaa';
+    result.settings.fontSize = isNumber(raw.settings.fontSize) ? raw.settings.fontSize : 16;
+    result.settings.textColor = /^#[0-9a-f]{6}$/i.test(raw.settings.textColor || '') ? raw.settings.textColor : '';
   }
   if (raw.meta) {
     result.meta = raw.meta;

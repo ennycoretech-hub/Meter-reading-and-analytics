@@ -3,20 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0e7490">
-  <title>MRB99 - Meter Reading & Billing</title>
+  <meta name="theme-color" content="#0060f0">
+  <title>MRB99 - Making meter reading easier</title>
+  <meta name="description" content="MRB99 turns meter readings into electricity bills. Free, no registration, no app to install. Share clean PNG bills on WhatsApp.">
+
+  <!-- what people see when the link is shared (WhatsApp, Facebook ...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MRB99 - Making meter reading easier">
+  <meta property="og:description" content="Enter meter readings, get the bill, share it on WhatsApp. Free, no registration.">
+  <meta property="og:image" content="https://mrb99.vercel.app/cover.jpg">
+  <meta property="og:url" content="https://mrb99.vercel.app">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="logo.png">
+
+  <!-- Comfortaa: the MRB99 brand font (saved for offline use after the first visit) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap">
+
+  <!-- LOADING SCREEN styles. They are written here, inside the page, so the screen shows instantly. -->
+  <style>
+    #loader{position:fixed;inset:0;z-index:200;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .35s ease;font-family:Comfortaa,Inter,"Segoe UI",Roboto,Arial,sans-serif}
+    #loader.done{opacity:0;pointer-events:none}
+    #loader img{width:112px;height:112px;object-fit:contain;animation:loaderPulse 1.4s ease-in-out infinite}
+    #loader .l-name{margin-top:14px;font-size:2rem;font-weight:700;color:#001860;letter-spacing:.01em}
+    #loader .l-name b{color:#0060f0}
+    #loader .l-tag{margin-top:4px;color:#5b6586;font-size:.95rem}
+    #loader .l-bar{width:min(260px,70vw);height:6px;border-radius:99px;background:#e3e8f2;margin-top:26px;overflow:hidden}
+    #loader .l-bar i{display:block;height:100%;width:8%;border-radius:99px;background:linear-gradient(90deg,#001860,#0060f0,#00a8f0);transition:width .3s ease}
+    #loader .l-bar.wait i{width:40%;animation:loaderSlide 1.2s ease-in-out infinite}
+    #loader .l-text{margin-top:12px;color:#5b6586;font-size:.82rem;min-height:1.2em}
+    @keyframes loaderPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+    @keyframes loaderSlide{0%{margin-left:-40%}100%{margin-left:100%}}
+    @media (prefers-reduced-motion:reduce){#loader img,#loader .l-bar.wait i{animation:none}}
+  </style>
   <link rel="stylesheet" href="style.css">
+  <noscript><style>#loader{display:none}</style></noscript>
 </head>
 <body>
 
-  <!-- the whole app lives in this frame: menu on the left (desktop) or bottom (phone), page in the middle -->
+  <!-- LOADING SCREEN: shown first. main.js hides it when everything is ready. -->
+  <div id="loader" role="status" aria-live="polite">
+    <img src="logo.png" alt="MRB99 logo">
+    <div class="l-name">MRB<b>99</b></div>
+    <div class="l-tag">Making meter reading easier</div>
+    <div class="l-bar wait" id="loaderBar"><i id="loaderFill"></i></div>
+    <div class="l-text" id="loaderText">Loading…</div>
+  </div>
+  <script>
+    // safety net: if something goes wrong, never leave the person stuck on the loading screen
+    setTimeout(function () { var t = document.getElementById('loaderText'); if (t && document.getElementById('loader')) { t.textContent = 'Taking longer than usual…'; } }, 8000);
+    setTimeout(function () { var l = document.getElementById('loader'); if (l) { l.className = 'done'; } }, 16000);
+  </script>
+
+  <!-- the whole app lives in this frame: menu on the left (computer) or bottom (phone), page in the middle -->
   <div class="shell">
 
-    <!-- DESKTOP MENU -->
+    <!-- COMPUTER MENU -->
     <nav class="sidebar" aria-label="Main menu">
       <a class="brand" href="#/dashboard">
-        <span class="brand-mark">M</span>
-        <span><strong>MRB99</strong><small>Meter Reading &amp; Billing</small></span>
+        <img class="brand-logo" src="logo.png" alt="MRB99 logo">
+        <span><strong>MRB<b>99</b></strong><small>Making meter reading easier</small></span>
       </a>
       <a class="nav-item" data-menu="dashboard" href="#/dashboard">General Dashboard</a>
       <a class="nav-item" data-menu="sessions" href="#/sessions">Reading Sessions</a>
@@ -31,6 +80,10 @@
 
     <!-- THE PAGE (filled by JavaScript) -->
     <div class="content">
+      <div class="mobile-brand">
+        <img src="logo.png" alt="MRB99 logo">
+        <span><strong>MRB<b>99</b></strong><small>Making meter reading easier</small></span>
+      </div>
       <main id="page" class="main"></main>
     </div>
 
@@ -47,6 +100,7 @@
   <noscript><p style="padding:24px">MRB99 needs JavaScript to run.</p></noscript>
 
   <!-- the code, in the order it is needed -->
+  <script src="brand.js"></script>
   <script src="helpers.js"></script>
   <script src="storage.js"></script>
   <script src="calc.js"></script>
@@ -61,6 +115,7 @@
   <script src="page-customers.js"></script>
   <script src="page-reports.js"></script>
   <script src="page-data.js"></script>
+  <script src="appearance.js"></script>
   <script src="tour.js"></script>
   <script src="main.js"></script>
 </body>

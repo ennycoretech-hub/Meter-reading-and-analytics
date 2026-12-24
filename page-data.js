@@ -138,6 +138,8 @@ function pageSettings() {
   }
   html += '</div><input type="file" accept="image/*" onchange="logoChosen(this)" aria-label="Upload logo"></div></section>';
 
+  html += appearanceCardHtml();
+
   html += '<section class="card pad"><h3 class="card-title">Billing</h3>';
   html += '<p>Default rate for every new reading: <strong>₦' + DEFAULT_RATE + ' per unit</strong>. Each reading can change its own rate; that never affects other readings.</p>';
   html += '<p class="muted small">Nothing is rounded automatically. Consumption and bills are shown exactly; estimates are only applied when you choose them.</p></section>';
